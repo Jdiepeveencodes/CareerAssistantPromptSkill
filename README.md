@@ -11,7 +11,8 @@ CareerAssistantPromptSkill (Career Ledger) is a free, career-agnostic ChatGPT pr
 
 ## Get started
 
-1. Download [Career_Agnostic_Job_Agent.md](Career_Agnostic_Job_Agent.md).
+1. Download [Career_Agnostic_Job_Agent_v2.0.md](https://github.com/user-attachments/files/37020264/Career_Agnostic_Job_Agent_v2.0.md)
+  
 2. Attach it or paste it into a new private ChatGPT conversation. Send `SET UP MY JOB SEARCH`.
 3. Confirm your own career targets, evidence, pay, location, experience, employment types, exclusions, and local time zone. Connect only your own accounts using the service's official controls.
 4. Create or map your private **Job Application Tracker** and separate **Job Screening Log** in Notion. Authorize narrowly scoped writes. Optionally authorize job-related Gmail reads. The guide creates user-specific references during setup; no preconfigured account details are included.
