@@ -11,8 +11,7 @@ CareerAssistantPromptSkill (Career Ledger) is a free, career-agnostic ChatGPT pr
 
 ## Get started
 
-1. Download [Career_Agnostic_Job_Agent_v2.0.md](https://github.com/user-attachments/files/37020264/Career_Agnostic_Job_Agent_v2.0.md)
-  
+1. Download [Career_Agnostic_Job_Agent_v2.0.md](Career_Agnostic_Job_Agent_v2.0.md).
 2. Attach it or paste it into a new private ChatGPT conversation. Send `SET UP MY JOB SEARCH`.
 3. Confirm your own career targets, evidence, pay, location, experience, employment types, exclusions, and local time zone. Connect only your own accounts using the service's official controls.
 4. Create or map your private **Job Application Tracker** and separate **Job Screening Log** in Notion. Authorize narrowly scoped writes. Optionally authorize job-related Gmail reads. The guide creates user-specific references during setup; no preconfigured account details are included.
@@ -28,6 +27,24 @@ CareerAssistantPromptSkill (Career Ledger) is a free, career-agnostic ChatGPT pr
 - Use idempotent Notion upserts and batched readback where supported. Record verified run outcomes, counts and partial failures; quiet on verified no-change runs, not on incomplete work.
 - Use `REVIEW [job link]` for a manual posting assessment, `APPROVE [employer and role]` for tailored application materials, and separate preparation and final submission approval for interactive applications. Scheduled runs never apply, accept terms, prepare application documents or contact employers.
 
+
+## Workflow examples
+
+These illustrative images use fictional applicant and employer records. They demonstrate the intended interface and approval workflow, not an actual application, live account, or verified scheduled run.
+
+### Application preparation and final approval
+
+![Illustrative application review with an explicit final submission approval step](CareerSkillChatGPT.png)
+
+### Job Application Tracker
+
+![Illustrative Notion pipeline with Applied, Declined and In Review cards](CareerSkillNotion.png)
+
+### Job Screening Log
+
+![Illustrative screening log showing grouped outcomes and screening reasons](CareerSkillNotionScreening.png)
+
+
 ## Privacy and storage
 
 This public prompt contains generic instructions and portable placeholders, not populated account details, applicant history, private file IDs or credentials. Each user supplies and confirms their own profile and independently authorizes their own connections; no accounts are connected automatically.
@@ -40,6 +57,38 @@ Gmail access is optional, read-only, and limited to relevant job correspondence.
 
 A recurring task may fire without completing job screening. Inspect the actual intended slot, session status/result, discovered leads, verified postings, deduplication, and verified database writes. A partial run must identify its last completed step and missing coverage; do not interpret it as zero qualifying jobs. Test a real unattended end-to-end screening cycle before declaring activation successful. No platform timeout or particular plan feature is guaranteed; confirm actual capabilities in your account.
 
-## Feedback
+## Beta acceptance checklist and feedback
 
-Share what worked, what failed, and what could improve. Keep applicant details, private account references, and correspondence out of public feedback.
+Please test Career Ledger using your own authorized accounts. A scheduled task marked completed is not sufficient evidence of successful screening. Only check an item when you have independently verified the corresponding behavior.
+
+- [ ] Initialize Career Ledger with your own confirmed search profile and private references.
+- [ ] Verify your authorized Notion connection and optional read-only Gmail connection (or verify Gmail is disabled).
+- [ ] Complete a manual search and screen a genuine job posting.
+- [ ] Complete a genuine unattended morning scheduled run.
+- [ ] Verify legitimate screening records were deduplicated, written to Notion, and read back correctly.
+- [ ] Verify the afternoon scheduled run uses the focused search window and makes no Gmail calls.
+- [ ] Confirm repeat runs do not create duplicate records or inflate estimated screening minutes.
+- [ ] Confirm incomplete runs report the unfinished step and do not claim zero qualifying jobs or verified completion.
+
+If a test fails, share the last completed stage and any error, not a private database export. You can copy the following template into your feedback message or GitHub issue:
+
+```text
+Career Ledger version:
+Test date and local time zone:
+Manual or scheduled:
+Intended slot and actual elapsed time (if known):
+Scheduler-reported status:
+Actual workflow result: complete / verified quiet / incomplete / blocked
+Connector access: Notion / Gmail enabled or disabled / relevant error
+Unique leads discovered:
+Official postings verified:
+Substantive screenings completed:
+Notion writes/readbacks verified:
+Recommendations delivered:
+Duplicate or unexpected records:
+Last completed stage and what was unfinished:
+Expected vs. observed behavior:
+Additional notes (redacted):
+```
+
+Report whether the verified results were recorded in the tracker/log, not merely whether a notification appeared. Counts or durations that are unknown should be marked unknown rather than estimated. Do not share personal details, private links, account/file/database IDs, full résumés, employer correspondence, or actual applicant records in public feedback. A synthetic repro example is preferred.
